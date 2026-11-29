@@ -309,6 +309,79 @@ button{cursor:pointer}
   .btn::after,.btn-add::after,.btn-wa::after{display:none}
 }
 
+
+/* ===== TODO 3D v6 — letras, botones, tarjetas y paneles con volumen =====
+   Sin modelos de productos: el 3D está en la interfaz completa.
+   Letras extruidas capa por capa, botones físicos que se hunden al presionar,
+   tarjetas que se inclinan en 3D siguiendo el mouse. */
+/* --- LETRAS 3D EXTRUIDAS --- */
+.hero h1,.page-hero h1{text-shadow:0 1px 0 #3a2410,0 2px 0 #33200d,0 3px 0 #2c1b0a,0 4px 0 #251608,0 5px 0 #1e1206,0 6px 0 #171005,0 8px 0 #100b03,0 22px 34px rgba(0,0,0,.55)}
+.encabezado h2{text-shadow:0 1px 0 #ecd3a0,0 2px 0 #e0bd7d,0 3px 0 #d3a961,0 4px 0 #c29448,0 5px 0 #ad7f36,0 10px 18px rgba(90,45,12,.28)}
+.card h3{text-shadow:0 1px 0 #f3e3bb,0 2px 0 #e6caa8,0 3px 5px rgba(90,45,12,.18)}
+.panel h2{text-shadow:0 1px 0 #f3e3bb,0 2px 0 #e6caa8,0 3px 5px rgba(90,45,12,.15)}
+.dest-txt h3,.cta-in h3{text-shadow:0 1px 0 #2c1b0a,0 2px 0 #211306,0 3px 0 #160d04,0 6px 12px rgba(0,0,0,.45)}
+.total-box .monto{text-shadow:0 1px 0 #8a6420,0 2px 0 #75551b,0 3px 0 #5f4415,0 6px 12px rgba(0,0,0,.45)}
+.nequi-monto span{text-shadow:0 2px 0 #7e0c58,0 4px 10px rgba(0,0,0,.45)}
+.hero-logo,.page-hero .mini-logo{filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.foot-logo{filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.nav-logo{filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+/* --- ESCENARIOS CON PERSPECTIVA (para la inclinación JS) --- */
+.hero,.page-hero{perspective:1100px}
+.hero h1,.page-hero h1,.hero-logo,.page-hero .mini-logo{will-change:transform}
+.grid,.strip,.pasos,.datos{perspective:1200px}
+.card,.mini,.paso,.dato{transform-style:preserve-3d;will-change:transform}
+/* --- BOTONES FÍSICOS 3D: borde inferior grueso que se hunde al presionar --- */
+.btn-verde{box-shadow:0 7px 0 #0c5a2a,0 16px 30px rgba(20,122,62,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-verde:hover{transform:translateY(-2px);box-shadow:0 9px 0 #0c5a2a,0 22px 36px rgba(20,122,62,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-verde:active{transform:translateY(5px) !important;box-shadow:0 2px 0 #0c5a2a,0 8px 16px rgba(20,122,62,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-borde{box-shadow:0 7px 0 rgba(166,124,46,.55),0 16px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-borde:hover{transform:translateY(-2px);box-shadow:0 9px 0 rgba(166,124,46,.65),0 22px 36px rgba(0,0,0,.35)}
+.btn-borde:active{transform:translateY(5px) !important;box-shadow:0 2px 0 rgba(166,124,46,.55),0 8px 16px rgba(0,0,0,.3)}
+.btn-add{box-shadow:0 7px 0 #381d07,0 16px 30px rgba(90,45,12,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 9px 0 #381d07,0 22px 36px rgba(90,45,12,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-add:active{transform:translateY(5px);box-shadow:0 2px 0 #381d07,0 8px 16px rgba(90,45,12,.3)}
+.btn-wa{box-shadow:0 7px 0 #0a5a44,0 16px 30px rgba(18,140,126,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 9px 0 #0a5a44,0 22px 36px rgba(18,140,126,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-wa:active{transform:translateY(5px);box-shadow:0 2px 0 #0a5a44,0 8px 16px rgba(18,140,126,.3)}
+.btn-nequi-pagado{box-shadow:0 7px 0 #7e0c58,0 16px 30px rgba(255,39,126,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-nequi-pagado:hover{transform:translateY(-2px);box-shadow:0 9px 0 #7e0c58,0 22px 36px rgba(255,39,126,.48),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-nequi-pagado:active{transform:translateY(5px);box-shadow:0 2px 0 #7e0c58,0 8px 16px rgba(255,39,126,.3)}
+.btn-scan{box-shadow:0 6px 0 rgba(126,12,88,.55)}
+.btn-scan:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(126,12,88,.55)}
+.filtros button{box-shadow:0 4px 0 #e0c184,0 8px 16px rgba(90,45,12,.12)}
+.filtros button:active{transform:translateY(3px);box-shadow:0 1px 0 #e0c184,0 4px 8px rgba(90,45,12,.12)}
+.filtros button.on{box-shadow:0 5px 0 #381d07,0 12px 22px rgba(90,45,12,.32)}
+.filtros button.on:active{transform:translateY(3px);box-shadow:0 2px 0 #381d07}
+.rapidos button{box-shadow:0 4px 0 #e6d3a3,0 8px 14px rgba(90,45,12,.1)}
+.rapidos button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6d3a3,0 4px 8px rgba(90,45,12,.1)}
+.qty button{box-shadow:0 3px 0 #381d07,0 6px 10px rgba(90,45,12,.25)}
+.qty button:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #381d07}
+.btn-x{box-shadow:0 3px 0 #96281b,0 6px 10px rgba(231,76,60,.3)}
+.btn-x:active{transform:translateY(2px);box-shadow:0 1px 0 #96281b}
+.pedir{box-shadow:0 3px 0 #d9b45f,0 7px 12px rgba(90,45,12,.15)}
+.pedir:hover{box-shadow:0 5px 0 #381d07,0 12px 20px rgba(90,45,12,.3)}
+.pedir:active{transform:translateY(2px);box-shadow:0 1px 0 #381d07}
+.nav-links a.activo{box-shadow:0 4px 0 #a67c2e,0 8px 16px rgba(233,200,126,.3)}
+.nav-links a.cta{box-shadow:0 4px 0 #0c5a2a,0 8px 16px rgba(34,165,91,.35)}
+.nav-links a:active{transform:translateY(2px)}
+.btn-vaciar{box-shadow:0 4px 0 #e8b4ae}
+.btn-vaciar:hover{box-shadow:0 5px 0 #96281b,0 12px 20px rgba(231,76,60,.3)}
+.btn-vaciar:active{transform:translateY(3px);box-shadow:0 1px 0 #96281b}
+.modal-box button{box-shadow:0 5px 0 #381d07,0 10px 18px rgba(90,45,12,.3)}
+.modal-box button:active{transform:translateY(3px);box-shadow:0 2px 0 #381d07}
+/* --- PIEZAS CON VOLUMEN --- */
+.precio{box-shadow:0 3px 0 #dcc07a,0 8px 14px rgba(90,45,12,.15)}
+.badge{box-shadow:0 3px 0 #b38742,0 8px 14px rgba(0,0,0,.2)}
+.panel{box-shadow:0 30px 55px rgba(36,22,9,.14),0 6px 16px rgba(36,22,9,.08)}
+.mapa-card{box-shadow:0 30px 55px rgba(36,22,9,.16),0 6px 16px rgba(36,22,9,.08)}
+.total-box{box-shadow:0 18px 36px rgba(23,16,10,.35),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -4px 0 rgba(0,0,0,.35)}
+.nequi{box-shadow:0 18px 36px rgba(32,0,32,.42),inset 0 -4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.modal-box{box-shadow:0 40px 80px rgba(0,0,0,.5),0 8px 0 rgba(90,45,12,.25)}
+.nav{box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 -3px 0 rgba(233,200,126,.22)}
+select,input[type=number],input[type=text]{box-shadow:inset 0 3px 8px rgba(90,45,12,.13),0 1px 0 #fff}
+.card{box-shadow:0 14px 30px rgba(36,22,9,.11),0 3px 0 #f0e2c4}
+.card:hover{box-shadow:0 34px 60px rgba(36,22,9,.24),0 3px 0 var(--dorado)}
+
 </style></head><body>
 <header class="nav"><div class="nav-in"><a href="index.html"><img class="nav-logo" src="logo.png" alt="Retoños"></a><nav class="nav-links"><a href="index.html" class="">Inicio</a><a href="panes.html" class="">Panes</a><a href="galletas.html" class="">Galletas</a><a href="lacteos.html" class="activo">Lácteos</a><a href="ubicacion.html" class="">Ubicación</a><a href="pedidos.html" class="cta">🛒 Pedidos</a></nav></div></header><section class="page-hero"><img class="bg" src="https://images.unsplash.com/photo-1550583724-1d552049521b?auto=format&fit=crop&w=1600&q=80" alt=""><div class="in"><img class="mini-logo" src="logo.png" alt="Retoños"><div class="kicker">Frescura diaria</div><h1>Lácteos <em>Frescos</em></h1><p>Leche Alquería y quesos frescos seleccionados para tu mesa. El complemento perfecto de nuestro pan.</p><div class="chips"><span>🥛 Leche Alquería</span><span>🧀 Quesos frescos</span><span>💛 Desde $4.000 COP</span></div></div></section><section class="strip"><div class="mini reveal"><div class="ic">❄️</div><b>Siempre frescos</b><span>Revisamos fechas y conservación a diario.</span></div><div class="mini reveal"><div class="ic">🥖</div><b>El dúo perfecto</b><span>Queso + pan recién horneado = desayuno completo.</span></div><div class="mini reveal"><div class="ic">🏠</div><b>Para toda la casa</b><span>Tamaños medianos y familiares, según tu necesidad.</span></div></section><section class="destacado reveal"><div class="dest-in"><img src="https://images.unsplash.com/photo-1486297678162-ad2a19b05830?auto=format&fit=crop&w=800&q=80" alt="Queso redondo"><div class="dest-txt"><div class="kicker">Combínalo y gana sabor</div><h3>Queso redondo + pan calientito: el desayuno de campeones</h3><p>Arma el dúo en un solo pedido: queso redondo por $5.500 COP y tus panes favoritos desde $300 COP. Todo llega en un solo mensaje de WhatsApp.</p><a class="btn btn-verde" href="pedidos.html?producto=Queso%20Redondo">Armar mi dúo →</a></div></div></section><section class="encabezado"><div class="kicker">Catálogo</div><h2>Todos los lácteos</h2><p>Toca «Pedir» en el que necesites y llega preseleccionado a tu carrito.</p></section><main class="grid"><article class="card reveal"><div class="foto"><span class="badge">Fresca</span><img src="https://images.unsplash.com/photo-1550583724-1d552049521b?auto=format&fit=crop&w=800&q=80" alt="Leche Alquería Mediana" loading="lazy"></div><div class="cuerpo"><h3>Leche Alquería Mediana</h3><p>Leche fresca Alquería en tamaño mediano: la medida justa para el día a día.</p><div class="fila-precio"><span class="precio">$4.000 COP</span><a class="pedir" href="pedidos.html?producto=Leche%20Alquería%20Mediana">Pedir →</a></div></div></article><article class="card reveal"><div class="foto"><span class="badge">Familiar</span><img src="https://images.unsplash.com/photo-1563636619-e91000f21fca?auto=format&fit=crop&w=800&q=80" alt="Leche Alquería Grande" loading="lazy"></div><div class="cuerpo"><h3>Leche Alquería Grande</h3><p>El tamaño grande para la familia: rinde para desayunos, chocolate y recetas.</p><div class="fila-precio"><span class="precio">$6.000 COP</span><a class="pedir" href="pedidos.html?producto=Leche%20Alquería%20Grande">Pedir →</a></div></div></article><article class="card reveal"><div class="foto"><span class="badge">Rendidor</span><img src="https://images.unsplash.com/photo-1528498033373-3c6c08e93d79?auto=format&fit=crop&w=800&q=80" alt="Queso Cuadrado" loading="lazy"></div><div class="cuerpo"><h3>Queso Cuadrado</h3><p>Queso fresco en bloque cuadrado, firme y rendidor: para sándwiches, arepas y cocina diaria.</p><div class="fila-precio"><span class="precio">$5.000 COP</span><a class="pedir" href="pedidos.html?producto=Queso%20Cuadrado">Pedir →</a></div></div></article><article class="card reveal"><div class="foto"><span class="badge">Suave y fresco</span><img src="https://images.unsplash.com/photo-1486297678162-ad2a19b05830?auto=format&fit=crop&w=800&q=80" alt="Queso Redondo" loading="lazy"></div><div class="cuerpo"><h3>Queso Redondo</h3><p>Queso fresco redondo, suave y de gran sabor. El compañero perfecto del pan recién horneado.</p><div class="fila-precio"><span class="precio">$5.500 COP</span><a class="pedir" href="pedidos.html?producto=Queso%20Redondo">Pedir →</a></div></div></article></main><section class="cta-final reveal"><div class="cta-in"><img src="logo.png" alt="Retoños"><h3>Completa tu mercado</h3><p>Suma la leche y el queso a tu pedido de pan y galletas, todo en un solo envío por WhatsApp.</p><a class="btn btn-verde" href="pedidos.html">🛒 Haz tu pedido ahora</a></div></section>
 <footer><div class="foot-in"><img class="foot-logo" src="logo.png" alt="Retoños">
@@ -316,4 +389,30 @@ button{cursor:pointer}
 <nav><a href="index.html">Inicio</a><a href="panes.html">Panes</a><a href="galletas.html">Galletas</a><a href="lacteos.html">Lácteos</a><a href="ubicacion.html">Ubicación</a><a href="pedidos.html">Pedidos</a></nav>
 <small>© 2026 Panadería Retoños · Cra 28 #4-16, Barrio Camilo Torres, Popayán, Cauca</small></div></footer>
 <script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ver');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+
+<script>
+/* TODO 3D v6 — inclinación 3D con el mouse (solo puntero fino, en celular queda el relieve CSS) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(pointer:fine)').matches) return;
+  function inclinar(el,max){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='rotateY('+(x*max)+'deg) rotateX('+(-y*max)+'deg)';
+    });
+    el.addEventListener('mouseleave',function(){el.style.transform='';});
+  }
+  document.querySelectorAll('.card,.mini,.paso,.dato').forEach(function(el){inclinar(el,7);});
+  document.querySelectorAll('.hero,.page-hero').forEach(function(hero){
+    var titulo=hero.querySelector('h1'), logo=hero.querySelector('.hero-logo,.mini-logo');
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      if(titulo) titulo.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';
+      if(logo) logo.style.transform='rotateY('+(x*11)+'deg) rotateX('+(-y*11)+'deg)';
+    });
+    hero.addEventListener('mouseleave',function(){
+      if(titulo) titulo.style.transform=''; if(logo) logo.style.transform='';
+    });
+  });
+})();
+</script>
 </body></html>
