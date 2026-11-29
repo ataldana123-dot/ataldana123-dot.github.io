@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+qr.pm<!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Realizar Pedido – Panadería Retoños</title><meta name="description" content="Panadería Retoños en Popayán: panes, galletas y lácteos frescos, hechos a mano cada día.">
 <link rel="icon" type="image/png" href="logo.png"><style>
@@ -92,74 +92,394 @@ select:focus,input:focus{outline:none;border-color:var(--caramelo)}
 .dato{background:#fffaf0;border:1px solid #f0e2c4;border-radius:16px;padding:18px;text-align:center}
 .dato b{display:block;color:var(--cafe);font-size:1.05rem;margin-bottom:4px}
 @media(max-width:760px){.pedidos-grid{grid-template-columns:1fr}.nav-links a{padding:8px 10px;font-size:.88rem}.nav-logo{height:38px}.mapa{height:300px}}
+
+/* ===== v2: nivel index para páginas internas ===== */
+.page-hero{position:relative;color:var(--crema);text-align:center;padding:70px 20px 84px;overflow:hidden;background:var(--negro)}
+.page-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.page-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,10,.55),rgba(23,16,10,.88))}
+.page-hero .in{position:relative;z-index:1;max-width:820px;margin:auto;animation:sube .8s ease both}
+.page-hero .mini-logo{width:190px;margin:0 auto 14px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+.page-hero .kicker{color:var(--dorado);letter-spacing:.28em;text-transform:uppercase;font-weight:800;font-size:.78rem}
+.page-hero h1{font-size:clamp(2.4rem,6vw,4rem);margin:10px 0 12px;line-height:1.05}
+.page-hero h1 em{color:var(--dorado)}
+.page-hero p{color:#eadfc2;font-size:1.14rem;max-width:600px;margin:0 auto 24px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chips span{border:1px solid rgba(233,200,126,.4);padding:7px 16px;border-radius:999px;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.05);color:#f3e3bb}
+.strip{max-width:1180px;margin:-38px auto 0;position:relative;z-index:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:0 20px}
+.strip .mini{background:#fff;border:1px solid #f0e2c4;border-radius:18px;padding:20px;text-align:center;box-shadow:0 14px 30px rgba(36,22,9,.12)}
+.strip .mini b{display:block;font-family:'Fraunces',serif;font-size:1.12rem;color:var(--choco);margin:6px 0 2px}
+.strip .mini span{color:var(--suave);font-size:.94rem}
+.strip .mini .ic{font-size:1.9rem}
+.destacado{max-width:1180px;margin:54px auto 0;padding:0 20px}
+.dest-in{display:grid;grid-template-columns:1.05fr .95fr;background:var(--choco);border-radius:28px;overflow:hidden;color:var(--crema);box-shadow:var(--sombra)}
+.dest-in img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.dest-txt{padding:42px}
+.dest-txt .kicker{color:var(--dorado);letter-spacing:.22em;text-transform:uppercase;font-weight:800;font-size:.75rem}
+.dest-txt h3{font-size:2rem;margin:10px 0;line-height:1.15}
+.dest-txt p{color:#eadfc2}
+.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:34px 20px 0}
+.filtros button{border:2px solid #ecd9a0;background:#fff;color:var(--cafe);padding:10px 22px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.98rem;transition:.25s}
+.filtros button.on,.filtros button:hover{background:var(--cafe);color:#fff;border-color:var(--cafe)}
+.badge{position:absolute;top:14px;left:14px;background:var(--dorado);color:var(--negro);font-weight:800;font-size:.78rem;padding:6px 13px;border-radius:999px;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.card .foto{position:relative}
+.pasos{max-width:1180px;margin:50px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.paso{background:#fff;border:1px solid #f0e2c4;border-radius:18px;padding:22px;text-align:center}
+.paso .num{width:44px;height:44px;border-radius:50%;background:var(--cafe);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:1.15rem}
+.paso b{font-family:'Fraunces',serif;color:var(--choco);font-size:1.08rem;display:block;margin-bottom:4px}
+.paso span{color:var(--suave);font-size:.94rem}
+.cta-final{max-width:1180px;margin:10px auto 64px;padding:0 20px}
+.cta-in{background:radial-gradient(700px 300px at 50% -30%,#4a2c14,var(--negro));border-radius:28px;text-align:center;padding:46px 20px;color:var(--crema)}
+.cta-in img{width:210px;margin:0 auto 10px}
+.cta-in h3{font-size:1.9rem;margin:6px 0 8px}.cta-in p{color:#eadfc2;margin:0 auto 22px;max-width:520px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}.reveal.ver{opacity:1;transform:none}
+/* pedidos v2 */
+.qty{display:inline-flex;align-items:center;gap:10px}
+.qty button{width:28px;height:28px;border-radius:50%;border:none;background:var(--cafe);color:#fff;font-weight:800;cursor:pointer;font-size:1rem;line-height:1}
+.rapidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 20px}
+.rapidos button{background:#fffaf0;border:2px solid #f0e2c4;border-radius:14px;padding:12px 10px;cursor:pointer;font-family:inherit;font-weight:700;color:var(--choco);transition:.2s;text-align:center}
+.rapidos button:hover{border-color:var(--caramelo);transform:translateY(-2px)}
+.rapidos button small{display:block;color:var(--caramelo);font-weight:800;margin-top:2px}
+input[type=text]{width:100%;padding:14px 16px;margin:8px 0 18px;border-radius:14px;border:2px solid #eee0bd;font-size:1.02rem;font-family:inherit;background:#fffdf6}
+.btn-vaciar{width:100%;background:#fff;border:2px solid #e8b4ae;color:#c0392b;padding:12px;border-radius:14px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:12px}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.steps span{background:rgba(255,255,255,.06);border:1px solid rgba(233,200,126,.35);color:#f3e3bb;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.92rem}
+@media(max-width:760px){.dest-in{grid-template-columns:1fr}.dest-txt{padding:28px}}
+
+/* ===== RESPONSIVE v3 — se ADAPTA, no se encoge =====
+   Regla: cuando no cabe cómodo, cambia de columnas a 1 columna a ancho completo,
+   el menú se desliza en vez de apretarse y los textos nunca bajan de tamaño legible. */
+html,body{overflow-x:hidden;max-width:100%}
+img,iframe,video,svg{max-width:100%}
+.grid>*,.strip>*,.pasos>*,.datos>*,.rapidos>*,.pedidos-grid>*{min-width:0}
+.card,.panel,.mini,.paso,.dato{overflow-wrap:break-word}
+.btn{min-height:48px;justify-content:center;text-align:center;white-space:normal}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center;flex-shrink:0}
+select,input,button{font-size:1rem}
+/* Las rejillas usan el ancho real disponible: nunca fuerzan una columna más pequeña que su mínimo */
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.strip{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.pasos{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.datos{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.rapidos{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+
+/* Pantallas grandes: se aprovecha el espacio sin estirar de más */
+@media (min-width:1400px){
+  .nav-in,.grid,.strip,.pasos,.destacado,.cta-final,.foot-in{max-width:1280px}
+  .pedidos-grid{max-width:1200px}
+  .hero-logo{width:600px}
+}
+
+/* Tablet / pantallas medianas: pedidos y destacado pasan a 1 columna ANTES de apretarse */
+@media (max-width:900px){
+  .pedidos-grid{grid-template-columns:1fr}
+  .pedidos-grid aside,.pedidos-grid .panel{position:static !important;top:auto !important}
+  .dest-in{grid-template-columns:1fr}
+  .dest-in img{min-height:230px;max-height:320px}
+  .dest-txt{padding:30px}
+}
+
+/* Celular grande: menú en su propia fila, deslizable (las letras NO se encogen) */
+@media (max-width:768px){
+  .nav-in{flex-direction:column;gap:6px;padding:12px 14px}
+  .nav-logo{height:46px}
+  .nav-links{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap;padding:9px 15px}
+  .hero{padding:46px 16px 62px}
+  .hero-logo{width:min(440px,92vw)}
+  .page-hero{padding:50px 16px 66px}
+  .page-hero .mini-logo{width:min(200px,62vw)}
+  .encabezado{padding:40px 16px 4px}
+  .grid{padding:28px 16px 52px;gap:20px}
+  .strip,.pasos,.destacado,.cta-final{padding-left:16px;padding-right:16px}
+  .panel{padding:22px}
+  .mapa-card{margin:24px 12px 52px;padding:16px}
+  .mapa{height:340px}
+  .cta-in{padding:36px 18px}
+  .foot-logo{width:min(250px,70vw)}
+  footer nav{gap:12px}
+}
+
+/* Celular: TODO a 1 columna a ancho completo — nada queda apretado en 2 columnitas */
+@media (max-width:560px){
+  .grid,.strip,.pasos,.datos{grid-template-columns:1fr}
+  .hero h1{font-size:2.05rem;line-height:1.15}
+  .page-hero h1{font-size:2.35rem;line-height:1.12}
+  .encabezado h2{font-size:2rem}
+  .hero p.sub,.page-hero p{font-size:1.05rem}
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .hero-btns .btn{width:100%}
+  .badges,.chips,.steps{justify-content:center}
+  .card .foto{height:205px}
+  .fila-precio{flex-wrap:wrap;gap:10px}
+  .item{flex-wrap:wrap;gap:8px}
+  .filtros{padding-left:12px;padding-right:12px}
+  .filtros button{flex:1 1 28%;padding:11px 8px}
+  .total-box .monto{font-size:2.1rem}
+  .mapa{height:280px}
+  .cta-in img{width:min(210px,64vw)}
+  .modal-box{padding:26px 20px}
+}
+
+/* Celulares muy pequeños: solo se ajustan los aires, NO el tamaño de letra */
+@media (max-width:380px){
+  .grid,.panel,.wrap{padding-left:12px;padding-right:12px}
+  .panel{padding:18px}
+  .btn{padding:14px 18px}
+  .nav-links a{padding:9px 12px}
+}
+
+
+/* ===== BOTONES v4 — sistema premium =====
+   Gradientes con luz interior, sombra en capas, brillo que cruza al pasar el mouse,
+   efecto de presión al tocar y anillo de foco visible para teclado. */
+a,button{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+.btn,.btn-add,.btn-wa,.filtros button,.rapidos button,.qty button,.btn-x,.modal-box button,.nav-links a,.pedir{
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .25s ease,color .2s ease,border-color .25s ease;
+}
+.btn:focus-visible,.btn-add:focus-visible,.btn-wa:focus-visible,.filtros button:focus-visible,.rapidos button:focus-visible,.qty button:focus-visible,.btn-x:focus-visible,.modal-box button:focus-visible,.nav-links a:focus-visible,.pedir:focus-visible,.btn-vaciar:focus-visible{
+  outline:3px solid var(--dorado);outline-offset:2px;
+}
+/* --- Botón principal (hero y CTAs) --- */
+.btn{position:relative;overflow:hidden;letter-spacing:.01em;
+  box-shadow:0 10px 24px rgba(23,16,10,.22),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12)}
+.btn::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn:hover::after{left:135%}
+.btn:active{transform:translateY(1px) scale(.98) !important;box-shadow:0 4px 12px rgba(23,16,10,.25),inset 0 2px 6px rgba(0,0,0,.18)}
+.btn-verde{background:linear-gradient(160deg,#35c96f 0%,#22a55b 45%,#147a3e 100%);color:#fff;
+  box-shadow:0 14px 30px rgba(34,165,91,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn-verde:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(34,165,91,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn-borde{background:rgba(255,246,220,.06);border-color:rgba(233,200,126,.75);color:var(--crema);backdrop-filter:blur(4px);
+  box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-borde:hover{background:linear-gradient(160deg,#f3d894,var(--dorado));color:var(--negro);border-color:var(--dorado);transform:translateY(-3px)}
+/* --- Botones del menú superior --- */
+.nav-links a{border:1px solid transparent}
+.nav-links a:hover{background:rgba(233,200,126,.14);border-color:rgba(233,200,126,.35);color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.nav-links a.activo{background:linear-gradient(160deg,#f3d894,var(--dorado) 60%,#d9b45f);color:var(--negro);font-weight:800;
+  box-shadow:0 8px 18px rgba(233,200,126,.35),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.12)}
+.nav-links a.cta{background:linear-gradient(160deg,#35c96f,#128c4b);color:#fff;border-color:rgba(255,255,255,.25);
+  box-shadow:0 8px 18px rgba(34,165,91,.4),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.15)}
+.nav-links a.cta:hover{background:linear-gradient(160deg,#3fd67c,#17a050);transform:translateY(-2px);box-shadow:0 12px 24px rgba(34,165,91,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+/* --- "Pedir →" de cada tarjeta: de link plano a botón píldora --- */
+.pedir{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(160deg,#fffdf4,var(--crema2));border:1.5px solid #e3cb8d;color:var(--cafe);
+  box-shadow:0 5px 12px rgba(90,45,12,.12),inset 0 1px 0 #fff}
+.pedir:hover{background:linear-gradient(160deg,var(--caramelo),var(--cafe));color:#fff;border-color:var(--cafe);text-decoration:none;
+  transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,45,12,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.pedir:active{transform:translateY(0) scale(.97)}
+/* --- Filtros de Panes --- */
+.filtros button{box-shadow:0 5px 12px rgba(90,45,12,.1),inset 0 1px 0 #fff}
+.filtros button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,45,12,.22)}
+.filtros button.on{background:linear-gradient(160deg,var(--caramelo),var(--cafe));border-color:var(--cafe);color:#fff;
+  box-shadow:0 12px 24px rgba(90,45,12,.35),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
+.filtros button:active{transform:scale(.97)}
+/* --- Pedidos: añadir, WhatsApp, rápidos, cantidad, eliminar, vaciar --- */
+.btn-add{position:relative;overflow:hidden;background:linear-gradient(160deg,#d99a58,var(--caramelo) 40%,var(--cafe));
+  box-shadow:0 14px 28px rgba(90,45,12,.32),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn-add::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn-add:hover{transform:translateY(-3px);box-shadow:0 20px 36px rgba(90,45,12,.42),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn-add:hover::after{left:135%}
+.btn-add:active{transform:translateY(1px) scale(.99)}
+.btn-wa{position:relative;overflow:hidden;background:linear-gradient(160deg,#35c96f,#22a55b 45%,#0f7a5c);
+  box-shadow:0 14px 30px rgba(34,165,91,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-wa::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn-wa:hover{transform:translateY(-3px);background:linear-gradient(160deg,#3fd67c,#25b765 45%,#128c6e);box-shadow:0 20px 38px rgba(34,165,91,.52),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-wa:hover::after{left:135%}
+.btn-wa:active{transform:translateY(1px) scale(.99)}
+.rapidos button{box-shadow:0 4px 10px rgba(90,45,12,.08),inset 0 1px 0 #fff}
+.rapidos button:hover{box-shadow:0 10px 20px rgba(90,45,12,.18);background:linear-gradient(170deg,#fffdf4,#fdf0cd)}
+.rapidos button:active{transform:scale(.96);background:var(--crema2)}
+.rapidos button small{display:inline-block;background:var(--crema2);border:1px solid #ecd9a0;padding:2px 11px;border-radius:999px}
+.qty button{background:linear-gradient(160deg,var(--caramelo),var(--cafe));box-shadow:0 4px 10px rgba(90,45,12,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.qty button:hover{transform:scale(1.14);box-shadow:0 7px 14px rgba(90,45,12,.4)}
+.qty button:active{transform:scale(.94)}
+.btn-x{background:linear-gradient(160deg,#ff7a6b,#e74c3c);box-shadow:0 4px 10px rgba(231,76,60,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-x:hover{transform:rotate(90deg) scale(1.12);box-shadow:0 7px 14px rgba(231,76,60,.5)}
+.btn-x:active{transform:scale(.92)}
+.btn-vaciar{transition:.25s;box-shadow:inset 0 1px 0 #fff}
+.btn-vaciar:hover{background:linear-gradient(160deg,#ff7a6b,#e74c3c);color:#fff;border-color:#e74c3c;transform:translateY(-2px);box-shadow:0 10px 20px rgba(231,76,60,.35)}
+.btn-vaciar:active{transform:scale(.98)}
+.modal-box button{background:linear-gradient(160deg,var(--caramelo),var(--cafe));box-shadow:0 10px 20px rgba(90,45,12,.3),inset 0 1px 0 rgba(255,255,255,.4);transition:.25s}
+.modal-box button:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(90,45,12,.4)}
+.modal-box button:active{transform:scale(.97)}
+/* Si el usuario prefiere menos movimiento, se respeta */
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn-add,.btn-wa,.filtros button,.rapidos button,.qty button,.btn-x,.nav-links a,.pedir{transition:none}
+  .btn::after,.btn-add::after,.btn-wa::after{display:none}
+}
+
+
+/* ===== NEQUI v5 — pago con QR en Pedidos ===== */
+.nequi{background:linear-gradient(165deg,#3a0d40,#200020 58%,#16001a);color:#fff;border-radius:20px;padding:24px 20px;margin-top:20px;text-align:center;box-shadow:0 16px 34px rgba(32,0,32,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.nequi-head{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.nequi-logo{font-size:1.7rem;font-weight:800;letter-spacing:.01em}
+.nequi-logo i{color:#ff277e;font-style:normal}
+.nequi-tag{background:#ff277e;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+.nequi-sub{color:#f0d7ea;font-size:.97rem;margin:12px 0 4px}
+.nequi-monto{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:700;color:#fff;line-height:1.1}
+.nequi-monto small{display:block;font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:.18em;color:#ff8ac2;font-weight:700}
+.nequi-qrbox{background:#fff;border-radius:18px;padding:14px;margin:16px auto;max-width:264px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.nequi-qrbox img{width:100%;border-radius:10px}
+#qrFalta{display:none;min-height:210px;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#200020;border:2.5px dashed #ff277e;border-radius:12px;padding:16px;font-weight:700;text-align:center}
+.nequi-pasos{text-align:left;color:#f0d7ea;font-size:.94rem;padding-left:22px;margin:6px 0 16px;line-height:1.55}
+.btn-scan,.btn-nequi-pagado{display:block;width:100%;padding:15px;border-radius:14px;font-weight:800;font-size:1.02rem;cursor:pointer;font-family:inherit;margin-top:12px;transition:.25s;min-height:48px}
+.btn-scan{background:transparent;border:2px solid #ff277e;color:#fff}
+.btn-scan:hover{background:rgba(255,39,126,.16);transform:translateY(-2px)}
+.btn-nequi-pagado{background:linear-gradient(160deg,#ff5da2,#ff277e 45%,#c2148b);color:#fff;border:none;box-shadow:0 12px 26px rgba(255,39,126,.4),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-nequi-pagado:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(255,39,126,.55),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-nequi-pagado:active,.btn-scan:active{transform:scale(.98)}
+.nequi-nota{color:#cfa8c8;font-size:.84rem;margin:14px 0 0;line-height:1.5}
+.scan-box{max-width:440px;width:100%}
+.scan-box video{width:100%;border-radius:14px;background:#000;min-height:220px;object-fit:cover}
+.scan-box h3{font-family:'Fraunces',serif;color:var(--choco);margin-top:0}
+#scanEstado{color:var(--suave);font-weight:600}
+.scan-cerrar{background:#fff !important;color:var(--cafe) !important;border:2px solid var(--cafe);box-shadow:none !important;margin-left:8px}
+
 </style></head><body>
-<header class="nav"><div class="nav-in"><a href="index.html"><img class="nav-logo" src="logo.png" alt="Retoños"></a>
-<nav class="nav-links"><a href="index.html" class="">Inicio</a><a href="panes.html" class="">Panes</a><a href="galletas.html" class="">Galletas</a><a href="lacteos.html" class="">Lácteos</a><a href="ubicacion.html" class="">Ubicación</a><a href="pedidos.html" class="activo">🛒 Pedidos</a></nav></div></header><section class="encabezado"><div class="kicker">Haz tu pedido</div><h2>Arma tu carrito</h2><p>Elige tus productos, revisa el total y envíanos tu pedido por WhatsApp. ¡Así de fácil!</p></section>
+<header class="nav"><div class="nav-in"><a href="index.html"><img class="nav-logo" src="logo.png" alt="Retoños"></a><nav class="nav-links"><a href="index.html" class="">Inicio</a><a href="panes.html" class="">Panes</a><a href="galletas.html" class="">Galletas</a><a href="lacteos.html" class="">Lácteos</a><a href="ubicacion.html" class="">Ubicación</a><a href="pedidos.html" class="activo">🛒 Pedidos</a></nav></div></header><section class="page-hero"><img class="bg" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80" alt=""><div class="in"><img class="mini-logo" src="logo.png" alt="Retoños"><div class="kicker">Sin registros, sin vueltas</div><h1>Haz tu <em>Pedido</em></h1><p>Elige, revisa el total y envía: tu pedido llega a nuestro WhatsApp listo para confirmar.</p><div class="steps"><span>1️⃣ Elige tus productos</span><span>2️⃣ Revisa tu total</span><span>3️⃣ Envía por WhatsApp</span></div></div></section>
 <main class="pedidos-grid">
-  <section class="panel"><h2>🛍️ Elige tus productos</h2>
-    <label for="producto">Producto</label>
-    <select id="producto">
-      <optgroup label="🍞 Panes">
-        <option value="500" data-name="Pan barra pequeño">Pan barra pequeño – $500</option>
-        <option value="2000" data-name="Pan barra mediano">Pan barra mediano – $2.000</option>
-        <option value="3000" data-name="Pan barra grande">Pan barra grande – $3.000</option>
-        <option value="300" data-name="Pan agridulce">Pan agridulce – $300</option>
-        <option value="300" data-name="Pan bogotano">Pan bogotano – $300</option>
-        <option value="300" data-name="Rosquillas">Rosquillas – $300</option>
-        <option value="500" data-name="Buñuelos">Buñuelos – $500</option>
-      </optgroup>
-      <optgroup label="🍪 Galletas">
-        <option value="600" data-name="Galleta de chocolate">Galleta de chocolate – $600</option>
-        <option value="600" data-name="Galleta chispas">Galleta chispas – $600</option>
-      </optgroup>
-      <optgroup label="🥛 Lácteos">
-        <option value="4000" data-name="Leche Alquería Mediana">Leche Alquería Mediana – $4.000</option>
-        <option value="6000" data-name="Leche Alquería Grande">Leche Alquería Grande – $6.000</option>
-        <option value="5000" data-name="Queso Cuadrado">Queso Cuadrado – $5.000</option>
-        <option value="5500" data-name="Queso Redondo">Queso Redondo – $5.500</option>
-      </optgroup>
-    </select>
+  <section class="panel reveal"><h2>🛍️ Elige tus productos</h2>
+    <label>Añade con un solo toque</label>
+    <div class="rapidos"><button onclick="agregarRapido('Pan barra pequeño'.500)">Pan barra pequeño<small>$500</small></button><button onclick="agregarRapido('Pan barra mediano'.2000)">Pan barra mediano<small>$2.000</small></button><button onclick="agregarRapido('Pan barra grande'.3000)">Pan barra grande<small>$3.000</small></button><button onclick="agregarRapido('Pan agridulce'.300)">Pan agridulce<small>$300</small></button><button onclick="agregarRapido('Pan bogotano'.300)">Pan bogotano<small>$300</small></button><button onclick="agregarRapido('Rosquillas'.300)">Rosquillas<small>$300</small></button><button onclick="agregarRapido('Buñuelos'.500)">Buñuelos<small>$500</small></button><button onclick="agregarRapido('Galleta de chocolate'.600)">Galleta de chocolate<small>$600</small></button><button onclick="agregarRapido('Galleta chispas'.600)">Galleta chispas<small>$600</small></button><button onclick="agregarRapido('Leche Alquería Mediana'.4000)">Leche Alquería Mediana<small>$4.000</small></button><button onclick="agregarRapido('Leche Alquería Grande'.6000)">Leche Alquería Grande<small>$6.000</small></button><button onclick="agregarRapido('Queso Cuadrado'.5000)">Queso Cuadrado<small>$5.000</small></button><button onclick="agregarRapido('Queso Redondo'.5500)">Queso Redondo<small>$5.500</small></button></div>
+    <label for="producto">…o elige de la lista y pon la cantidad</label>
+    <select id="producto"><optgroup label="🍞 Panes"><option value="500" data-name="Pan barra pequeño">Pan barra pequeño – $500</option><option value="2000" data-name="Pan barra mediano">Pan barra mediano – $2.000</option><option value="3000" data-name="Pan barra grande">Pan barra grande – $3.000</option><option value="300" data-name="Pan agridulce">Pan agridulce – $300</option><option value="300" data-name="Pan bogotano">Pan bogotano – $300</option><option value="300" data-name="Rosquillas">Rosquillas – $300</option><option value="500" data-name="Buñuelos">Buñuelos – $500</option></optgroup><optgroup label="🍪 Galletas"><option value="600" data-name="Galleta de chocolate">Galleta de chocolate – $600</option><option value="600" data-name="Galleta chispas">Galleta chispas – $600</option></optgroup><optgroup label="🥛 Lácteos"><option value="4000" data-name="Leche Alquería Mediana">Leche Alquería Mediana – $4.000</option><option value="6000" data-name="Leche Alquería Grande">Leche Alquería Grande – $6.000</option><option value="5000" data-name="Queso Cuadrado">Queso Cuadrado – $5.000</option><option value="5500" data-name="Queso Redondo">Queso Redondo – $5.500</option></optgroup></select>
     <label for="cantidad">Cantidad</label>
     <input type="number" id="cantidad" value="1" min="1">
     <button class="btn-add" onclick="agregarAlPedido()">+ Añadir a mi lista</button>
-    <div id="lista"><div class="vacio">Tu lista está vacía.<br>Elige un producto y pulsa «Añadir».</div></div>
+    <label for="nombre" style="display:block;margin-top:22px">Tu nombre (opcional)</label>
+    <input type="text" id="nombre" placeholder="Ej: María">
+    <div id="lista"><div class="vacio">Tu lista está vacía.<br>Toca un producto de arriba o elige de la lista y pulsa «Añadir».</div></div>
+    <button class="btn-vaciar" id="btnVaciar" style="display:none" onclick="vaciar()">🗑️ Vaciar toda la lista</button>
   </section>
-  <aside class="panel" style="height:fit-content;position:sticky;top:86px">
-    <div class="total-box"><div>Total de tu pedido</div><div class="monto" id="total">$0 COP</div></div>
+  <aside class="panel reveal" style="height:fit-content;position:sticky;top:86px">
+    <div class="total-box"><div>Total de tu pedido</div><div class="monto" id="total">$0 COP</div><div id="resumen" style="color:#eadfc2;font-size:.95rem">0 productos</div></div>
     <a class="btn-wa" href="#" onclick="enviarPedido();return false;">✅ Enviar por WhatsApp</a>
-    <p style="color:var(--suave);font-size:.92rem;text-align:center">Al enviar, se abrirá WhatsApp con tu pedido listo para confirmar.</p>
+    <div class="nequi" id="pagoNequi">
+      <div class="nequi-head"><span class="nequi-logo">Nequi<i>.</i></span><span class="nequi-tag">PAGO CON QR</span></div>
+      <p class="nequi-sub">Escanea este código con tu app Nequi y paga exactamente el total de tu pedido:</p>
+      <div class="nequi-monto"><small>TOTAL A PAGAR</small><span id="nequiTotal">$0</span></div>
+      <div class="nequi-qrbox">
+        <img id="qrNequi" src="image_0 (1).jpg" alt="Código QR de Nequi de Panadería Retoños" onerror="this.style.display='none';document.getElementById('qrFalta').style.display='flex'">
+        <div id="qrFalta"><span>⚠️ Aquí va el QR real del dueño</span><small>Reemplaza el archivo <b>nequi-qr.png</b> por la captura del QR de su app Nequi.</small></div>
+      </div>
+      <ol class="nequi-pasos">
+        <li>Abre tu app <b>Nequi</b> — ahí es donde conectas tu cuenta, con tu clave y tu código seguro.</li>
+        <li>Toca <b>Escanear QR</b> y apunta al código de arriba.</li>
+        <li>Verifica que el monto sea <b id="nequiTotal2">$0</b> y confirma el pago en Nequi.</li>
+      </ol>
+      <button class="btn-scan" onclick="abrirEscaner()">📷 Escanear un QR desde aquí</button>
+      <button class="btn-nequi-pagado" onclick="pagarNequi()">💜 Ya pagué por Nequi — avisar por WhatsApp</button>
+      <p class="nequi-nota">🔒 Tu cuenta Nequi nunca se conecta en esta página y jamás te pediremos tu clave: por tu seguridad, el pago siempre se confirma dentro de la app oficial de Nequi.</p>
+    </div>
+    <p style="color:var(--suave);font-size:.92rem;text-align:center">Se abrirá WhatsApp con tu pedido ya escrito. Solo pulsa enviar allá y te confirmamos.</p>
+    <p style="color:var(--suave);font-size:.92rem;text-align:center">📍 Recoge en tienda: Cra 28 #4-16, Barrio Camilo Torres, Popayán.</p>
   </aside>
 </main>
+
+<div id="modalScan" class="modal"><div class="modal-box scan-box">
+  <h3>📷 Escanear código QR</h3>
+  <video id="scanVideo" playsinline muted></video>
+  <canvas id="scanCanvas" hidden></canvas>
+  <p id="scanEstado">Pulsa «Activar cámara», permite el acceso y apunta al QR.</p>
+  <button onclick="iniciarEscaner()">Activar cámara</button>
+  <button class="scan-cerrar" onclick="cerrarEscaner()">Cerrar</button>
+  <p style="color:var(--suave);font-size:.88rem">Al leer un QR te mostramos su contenido aquí. El pago siempre se confirma en tu app Nequi.</p>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <div id="modalError" class="modal"><div class="modal-box"><p>⚠️ Lo sentimos, no podemos procesar tu pedido porque no tienes artículos seleccionados en tu lista.</p><button onclick="cerrarModal()">Entendido</button></div></div>
 <script>
 let carrito=[], totalGeneral=0;
+const fmt=n=>'$'+n.toLocaleString('es-CO');
+function agregar(nombre,precio,cant){
+  const ex=carrito.find(i=>i.nombre===nombre);
+  if(ex){ex.cantidad+=cant;ex.subtotal=ex.cantidad*precio;ex.precio=precio;}
+  else carrito.push({id:Date.now()+Math.random(),nombre:nombre,precio:precio,cantidad:cant,subtotal:precio*cant});
+  actualizar();
+}
+function agregarRapido(nombre,precio){agregar(nombre,precio,1);}
 function agregarAlPedido(){
   const s=document.getElementById('producto'), c=document.getElementById('cantidad');
   const op=s.options[s.selectedIndex], cant=parseInt(c.value);
   if(isNaN(cant)||cant<1){alert('Por favor, ingresa una cantidad válida.');return;}
-  carrito.push({id:Date.now(),nombre:op.getAttribute('data-name'),cantidad:cant,subtotal:parseInt(op.value)*cant});
-  c.value=1; actualizar();
+  agregar(op.getAttribute('data-name'),parseInt(op.value),cant); c.value=1;
 }
+function cambiar(id,d){const i=carrito.find(x=>x.id===id); if(!i)return; i.cantidad+=d; if(i.cantidad<1) carrito=carrito.filter(x=>x.id!==id); else i.subtotal=i.cantidad*i.precio; actualizar();}
 function eliminarDelPedido(id){carrito=carrito.filter(i=>i.id!==id);actualizar();}
+function vaciar(){carrito=[];actualizar();}
 function actualizar(){
-  const lista=document.getElementById('lista'), total=document.getElementById('total');
-  totalGeneral=0;
-  if(carrito.length===0){lista.innerHTML='<div class="vacio">Tu lista está vacía.<br>Elige un producto y pulsa «Añadir».</div>';}
-  else{lista.innerHTML='';carrito.forEach(i=>{totalGeneral+=i.subtotal;
-    lista.innerHTML+='<div class="item"><span><b>'+i.cantidad+'x</b> '+i.nombre+'</span><span style="display:flex;align-items:center"><b style="color:var(--cafe)">$'+i.subtotal.toLocaleString('es-CO')+'</b><button class="btn-x" onclick="eliminarDelPedido('+i.id+')">×</button></span></div>';});}
-  total.innerText='$'+totalGeneral.toLocaleString('es-CO')+' COP';
+  const lista=document.getElementById('lista'), total=document.getElementById('total'), res=document.getElementById('resumen'), vac=document.getElementById('btnVaciar');
+  totalGeneral=0; let unidades=0;
+  if(carrito.length===0){lista.innerHTML='<div class="vacio">Tu lista está vacía.<br>Toca un producto de arriba o elige de la lista y pulsa «Añadir».</div>'; vac.style.display='none';}
+  else{lista.innerHTML=''; vac.style.display='block';
+    carrito.forEach(i=>{totalGeneral+=i.subtotal; unidades+=i.cantidad;
+      lista.innerHTML+='<div class="item"><span class="qty"><button onclick="cambiar('+i.id+',-1)">−</button><b>'+i.cantidad+'</b><button onclick="cambiar('+i.id+',1)">+</button></span><span style="flex:1;margin-left:6px">'+i.nombre+'</span><b style="color:var(--cafe)">'+fmt(i.subtotal)+'</b><button class="btn-x" onclick="eliminarDelPedido('+i.id+')">×</button></div>';});}
+  total.innerText=fmt(totalGeneral)+' COP';
+  document.getElementById('nequiTotal').innerText=fmt(totalGeneral); document.getElementById('nequiTotal2').innerText=fmt(totalGeneral);
+  res.innerText=unidades+(unidades===1?' producto':' productos');
 }
 function enviarPedido(){
   if(carrito.length===0){document.getElementById('modalError').style.display='flex';return;}
+  const nombre=document.getElementById('nombre').value.trim();
   let m='¡Hola Panadería Retoños! 🌾🥖 Quiero hacer el siguiente pedido:%0A%0A';
-  carrito.forEach((i,idx)=>{m+='*'+(idx+1)+'.* '+i.cantidad+'x '+i.nombre+' - _($'+i.subtotal.toLocaleString('es-CO')+')_%0A';});
-  m+='%0A💰 *TOTAL: $'+totalGeneral.toLocaleString('es-CO')+' COP*';
+  carrito.forEach((i,idx)=>{m+='*'+(idx+1)+'.* '+i.cantidad+'x '+i.nombre+' - _('+fmt(i.subtotal)+')_%0A';});
+  m+='%0A💰 *TOTAL: '+fmt(totalGeneral)+' COP*';
+  if(nombre) m+='%0A%0A👤 Mi nombre es: '+encodeURIComponent(nombre);
   window.open('https://wa.me/573243994536?text='+m,'_blank');
 }
+
+function pagarNequi(){
+  if(carrito.length===0){document.getElementById('modalError').style.display='flex';return;}
+  const nombre=document.getElementById('nombre').value.trim();
+  let m='¡Hola Panadería Retoños! 🌾🥖 Este es mi pedido:%0A%0A';
+  carrito.forEach((i,idx)=>{m+='*'+(idx+1)+'.* '+i.cantidad+'x '+i.nombre+' - _('+fmt(i.subtotal)+')_%0A';});
+  m+='%0A💰 *TOTAL: '+fmt(totalGeneral)+' COP*';
+  m+='%0A💜 *PAGO: ya pagué este total por Nequi (QR).* Te envío el comprobante por aquí.';
+  if(nombre) m+='%0A%0A👤 Mi nombre es: '+encodeURIComponent(nombre);
+  window.open('https://wa.me/573243994536?text='+m,'_blank');
+}
+let scanStream=null, scanActivo=false;
+function abrirEscaner(){document.getElementById('modalScan').style.display='flex';}
+function cerrarEscaner(){scanActivo=false; if(scanStream){scanStream.getTracks().forEach(tr=>tr.stop()); scanStream=null;} document.getElementById('modalScan').style.display='none';}
+async function iniciarEscaner(){
+  const est=document.getElementById('scanEstado'), vid=document.getElementById('scanVideo');
+  if(typeof jsQR==='undefined'){est.innerText='No se pudo cargar el lector de QR. Revisa tu conexión y escanea el QR de arriba directamente con tu app Nequi.';return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){est.innerText='Este navegador no permite usar la cámara aquí. Escanea el QR de arriba directamente con tu app Nequi.';return;}
+  try{
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    vid.srcObject=scanStream; await vid.play(); scanActivo=true;
+    est.innerText='Cámara activa: apunta al código QR…';
+    const cv=document.getElementById('scanCanvas'), ctx=cv.getContext('2d',{willReadFrequently:true});
+    const tick=()=>{
+      if(!scanActivo) return;
+      if(vid.readyState===vid.HAVE_ENOUGH_DATA){
+        cv.width=vid.videoWidth; cv.height=vid.videoHeight;
+        ctx.drawImage(vid,0,0,cv.width,cv.height);
+        try{
+          const img=ctx.getImageData(0,0,cv.width,cv.height);
+          const code=jsQR(img.data,img.width,img.height);
+          if(code&&code.data){
+            scanActivo=false; if(navigator.vibrate) navigator.vibrate(200);
+            est.innerText='✅ QR leído: '+code.data+' — Ahora confirma tu pago en la app oficial de Nequi.';
+            if(scanStream){scanStream.getTracks().forEach(tr=>tr.stop()); scanStream=null;}
+            return;
+          }
+        }catch(e){}
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }catch(e){ est.innerText='No pudimos abrir la cámara (permiso denegado o en uso). Escanea el QR de arriba directamente con tu app Nequi.'; }
+}
 function cerrarModal(){document.getElementById('modalError').style.display='none';}
+// Producto preseleccionado desde las tarjetas (ej: panes.html?producto=Buñuelos)
+(function(){const p=new URLSearchParams(location.search).get('producto'); if(!p)return;
+  const s=document.getElementById('producto');
+  for(let i=0;i<s.options.length;i++){if(s.options[i].getAttribute('data-name').toLowerCase()===p.toLowerCase()){s.selectedIndex=i;break;}}})();
 </script>
 <footer><div class="foot-in"><img class="foot-logo" src="logo.png" alt="Retoños">
 <p style="margin:0">Sabor artesanal en cada mordida — horneado fresco cada día en Popayán.</p>
 <nav><a href="index.html">Inicio</a><a href="panes.html">Panes</a><a href="galletas.html">Galletas</a><a href="lacteos.html">Lácteos</a><a href="ubicacion.html">Ubicación</a><a href="pedidos.html">Pedidos</a></nav>
 <small>© 2026 Panadería Retoños · Cra 28 #4-16, Barrio Camilo Torres, Popayán, Cauca</small></div></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ver');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
 </body></html>

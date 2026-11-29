@@ -92,20 +92,244 @@ select:focus,input:focus{outline:none;border-color:var(--caramelo)}
 .dato{background:#fffaf0;border:1px solid #f0e2c4;border-radius:16px;padding:18px;text-align:center}
 .dato b{display:block;color:var(--cafe);font-size:1.05rem;margin-bottom:4px}
 @media(max-width:760px){.pedidos-grid{grid-template-columns:1fr}.nav-links a{padding:8px 10px;font-size:.88rem}.nav-logo{height:38px}.mapa{height:300px}}
+
+/* ===== v2: nivel index para páginas internas ===== */
+.page-hero{position:relative;color:var(--crema);text-align:center;padding:70px 20px 84px;overflow:hidden;background:var(--negro)}
+.page-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.page-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,10,.55),rgba(23,16,10,.88))}
+.page-hero .in{position:relative;z-index:1;max-width:820px;margin:auto;animation:sube .8s ease both}
+.page-hero .mini-logo{width:190px;margin:0 auto 14px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+.page-hero .kicker{color:var(--dorado);letter-spacing:.28em;text-transform:uppercase;font-weight:800;font-size:.78rem}
+.page-hero h1{font-size:clamp(2.4rem,6vw,4rem);margin:10px 0 12px;line-height:1.05}
+.page-hero h1 em{color:var(--dorado)}
+.page-hero p{color:#eadfc2;font-size:1.14rem;max-width:600px;margin:0 auto 24px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chips span{border:1px solid rgba(233,200,126,.4);padding:7px 16px;border-radius:999px;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.05);color:#f3e3bb}
+.strip{max-width:1180px;margin:-38px auto 0;position:relative;z-index:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:0 20px}
+.strip .mini{background:#fff;border:1px solid #f0e2c4;border-radius:18px;padding:20px;text-align:center;box-shadow:0 14px 30px rgba(36,22,9,.12)}
+.strip .mini b{display:block;font-family:'Fraunces',serif;font-size:1.12rem;color:var(--choco);margin:6px 0 2px}
+.strip .mini span{color:var(--suave);font-size:.94rem}
+.strip .mini .ic{font-size:1.9rem}
+.destacado{max-width:1180px;margin:54px auto 0;padding:0 20px}
+.dest-in{display:grid;grid-template-columns:1.05fr .95fr;background:var(--choco);border-radius:28px;overflow:hidden;color:var(--crema);box-shadow:var(--sombra)}
+.dest-in img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.dest-txt{padding:42px}
+.dest-txt .kicker{color:var(--dorado);letter-spacing:.22em;text-transform:uppercase;font-weight:800;font-size:.75rem}
+.dest-txt h3{font-size:2rem;margin:10px 0;line-height:1.15}
+.dest-txt p{color:#eadfc2}
+.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:34px 20px 0}
+.filtros button{border:2px solid #ecd9a0;background:#fff;color:var(--cafe);padding:10px 22px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.98rem;transition:.25s}
+.filtros button.on,.filtros button:hover{background:var(--cafe);color:#fff;border-color:var(--cafe)}
+.badge{position:absolute;top:14px;left:14px;background:var(--dorado);color:var(--negro);font-weight:800;font-size:.78rem;padding:6px 13px;border-radius:999px;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.card .foto{position:relative}
+.pasos{max-width:1180px;margin:50px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.paso{background:#fff;border:1px solid #f0e2c4;border-radius:18px;padding:22px;text-align:center}
+.paso .num{width:44px;height:44px;border-radius:50%;background:var(--cafe);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:1.15rem}
+.paso b{font-family:'Fraunces',serif;color:var(--choco);font-size:1.08rem;display:block;margin-bottom:4px}
+.paso span{color:var(--suave);font-size:.94rem}
+.cta-final{max-width:1180px;margin:10px auto 64px;padding:0 20px}
+.cta-in{background:radial-gradient(700px 300px at 50% -30%,#4a2c14,var(--negro));border-radius:28px;text-align:center;padding:46px 20px;color:var(--crema)}
+.cta-in img{width:210px;margin:0 auto 10px}
+.cta-in h3{font-size:1.9rem;margin:6px 0 8px}.cta-in p{color:#eadfc2;margin:0 auto 22px;max-width:520px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}.reveal.ver{opacity:1;transform:none}
+/* pedidos v2 */
+.qty{display:inline-flex;align-items:center;gap:10px}
+.qty button{width:28px;height:28px;border-radius:50%;border:none;background:var(--cafe);color:#fff;font-weight:800;cursor:pointer;font-size:1rem;line-height:1}
+.rapidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 20px}
+.rapidos button{background:#fffaf0;border:2px solid #f0e2c4;border-radius:14px;padding:12px 10px;cursor:pointer;font-family:inherit;font-weight:700;color:var(--choco);transition:.2s;text-align:center}
+.rapidos button:hover{border-color:var(--caramelo);transform:translateY(-2px)}
+.rapidos button small{display:block;color:var(--caramelo);font-weight:800;margin-top:2px}
+input[type=text]{width:100%;padding:14px 16px;margin:8px 0 18px;border-radius:14px;border:2px solid #eee0bd;font-size:1.02rem;font-family:inherit;background:#fffdf6}
+.btn-vaciar{width:100%;background:#fff;border:2px solid #e8b4ae;color:#c0392b;padding:12px;border-radius:14px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:12px}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.steps span{background:rgba(255,255,255,.06);border:1px solid rgba(233,200,126,.35);color:#f3e3bb;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.92rem}
+@media(max-width:760px){.dest-in{grid-template-columns:1fr}.dest-txt{padding:28px}}
+
+/* ===== RESPONSIVE v3 — se ADAPTA, no se encoge =====
+   Regla: cuando no cabe cómodo, cambia de columnas a 1 columna a ancho completo,
+   el menú se desliza en vez de apretarse y los textos nunca bajan de tamaño legible. */
+html,body{overflow-x:hidden;max-width:100%}
+img,iframe,video,svg{max-width:100%}
+.grid>*,.strip>*,.pasos>*,.datos>*,.rapidos>*,.pedidos-grid>*{min-width:0}
+.card,.panel,.mini,.paso,.dato{overflow-wrap:break-word}
+.btn{min-height:48px;justify-content:center;text-align:center;white-space:normal}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center;flex-shrink:0}
+select,input,button{font-size:1rem}
+/* Las rejillas usan el ancho real disponible: nunca fuerzan una columna más pequeña que su mínimo */
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.strip{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.pasos{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.datos{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.rapidos{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+
+/* Pantallas grandes: se aprovecha el espacio sin estirar de más */
+@media (min-width:1400px){
+  .nav-in,.grid,.strip,.pasos,.destacado,.cta-final,.foot-in{max-width:1280px}
+  .pedidos-grid{max-width:1200px}
+  .hero-logo{width:600px}
+}
+
+/* Tablet / pantallas medianas: pedidos y destacado pasan a 1 columna ANTES de apretarse */
+@media (max-width:900px){
+  .pedidos-grid{grid-template-columns:1fr}
+  .pedidos-grid aside,.pedidos-grid .panel{position:static !important;top:auto !important}
+  .dest-in{grid-template-columns:1fr}
+  .dest-in img{min-height:230px;max-height:320px}
+  .dest-txt{padding:30px}
+}
+
+/* Celular grande: menú en su propia fila, deslizable (las letras NO se encogen) */
+@media (max-width:768px){
+  .nav-in{flex-direction:column;gap:6px;padding:12px 14px}
+  .nav-logo{height:46px}
+  .nav-links{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap;padding:9px 15px}
+  .hero{padding:46px 16px 62px}
+  .hero-logo{width:min(440px,92vw)}
+  .page-hero{padding:50px 16px 66px}
+  .page-hero .mini-logo{width:min(200px,62vw)}
+  .encabezado{padding:40px 16px 4px}
+  .grid{padding:28px 16px 52px;gap:20px}
+  .strip,.pasos,.destacado,.cta-final{padding-left:16px;padding-right:16px}
+  .panel{padding:22px}
+  .mapa-card{margin:24px 12px 52px;padding:16px}
+  .mapa{height:340px}
+  .cta-in{padding:36px 18px}
+  .foot-logo{width:min(250px,70vw)}
+  footer nav{gap:12px}
+}
+
+/* Celular: TODO a 1 columna a ancho completo — nada queda apretado en 2 columnitas */
+@media (max-width:560px){
+  .grid,.strip,.pasos,.datos{grid-template-columns:1fr}
+  .hero h1{font-size:2.05rem;line-height:1.15}
+  .page-hero h1{font-size:2.35rem;line-height:1.12}
+  .encabezado h2{font-size:2rem}
+  .hero p.sub,.page-hero p{font-size:1.05rem}
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .hero-btns .btn{width:100%}
+  .badges,.chips,.steps{justify-content:center}
+  .card .foto{height:205px}
+  .fila-precio{flex-wrap:wrap;gap:10px}
+  .item{flex-wrap:wrap;gap:8px}
+  .filtros{padding-left:12px;padding-right:12px}
+  .filtros button{flex:1 1 28%;padding:11px 8px}
+  .total-box .monto{font-size:2.1rem}
+  .mapa{height:280px}
+  .cta-in img{width:min(210px,64vw)}
+  .modal-box{padding:26px 20px}
+}
+
+/* Celulares muy pequeños: solo se ajustan los aires, NO el tamaño de letra */
+@media (max-width:380px){
+  .grid,.panel,.wrap{padding-left:12px;padding-right:12px}
+  .panel{padding:18px}
+  .btn{padding:14px 18px}
+  .nav-links a{padding:9px 12px}
+}
+
+
+/* ===== BOTONES v4 — sistema premium =====
+   Gradientes con luz interior, sombra en capas, brillo que cruza al pasar el mouse,
+   efecto de presión al tocar y anillo de foco visible para teclado. */
+a,button{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+.btn,.btn-add,.btn-wa,.filtros button,.rapidos button,.qty button,.btn-x,.modal-box button,.nav-links a,.pedir{
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .25s ease,color .2s ease,border-color .25s ease;
+}
+.btn:focus-visible,.btn-add:focus-visible,.btn-wa:focus-visible,.filtros button:focus-visible,.rapidos button:focus-visible,.qty button:focus-visible,.btn-x:focus-visible,.modal-box button:focus-visible,.nav-links a:focus-visible,.pedir:focus-visible,.btn-vaciar:focus-visible{
+  outline:3px solid var(--dorado);outline-offset:2px;
+}
+/* --- Botón principal (hero y CTAs) --- */
+.btn{position:relative;overflow:hidden;letter-spacing:.01em;
+  box-shadow:0 10px 24px rgba(23,16,10,.22),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12)}
+.btn::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn:hover::after{left:135%}
+.btn:active{transform:translateY(1px) scale(.98) !important;box-shadow:0 4px 12px rgba(23,16,10,.25),inset 0 2px 6px rgba(0,0,0,.18)}
+.btn-verde{background:linear-gradient(160deg,#35c96f 0%,#22a55b 45%,#147a3e 100%);color:#fff;
+  box-shadow:0 14px 30px rgba(34,165,91,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn-verde:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(34,165,91,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn-borde{background:rgba(255,246,220,.06);border-color:rgba(233,200,126,.75);color:var(--crema);backdrop-filter:blur(4px);
+  box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-borde:hover{background:linear-gradient(160deg,#f3d894,var(--dorado));color:var(--negro);border-color:var(--dorado);transform:translateY(-3px)}
+/* --- Botones del menú superior --- */
+.nav-links a{border:1px solid transparent}
+.nav-links a:hover{background:rgba(233,200,126,.14);border-color:rgba(233,200,126,.35);color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.nav-links a.activo{background:linear-gradient(160deg,#f3d894,var(--dorado) 60%,#d9b45f);color:var(--negro);font-weight:800;
+  box-shadow:0 8px 18px rgba(233,200,126,.35),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.12)}
+.nav-links a.cta{background:linear-gradient(160deg,#35c96f,#128c4b);color:#fff;border-color:rgba(255,255,255,.25);
+  box-shadow:0 8px 18px rgba(34,165,91,.4),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.15)}
+.nav-links a.cta:hover{background:linear-gradient(160deg,#3fd67c,#17a050);transform:translateY(-2px);box-shadow:0 12px 24px rgba(34,165,91,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+/* --- "Pedir →" de cada tarjeta: de link plano a botón píldora --- */
+.pedir{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(160deg,#fffdf4,var(--crema2));border:1.5px solid #e3cb8d;color:var(--cafe);
+  box-shadow:0 5px 12px rgba(90,45,12,.12),inset 0 1px 0 #fff}
+.pedir:hover{background:linear-gradient(160deg,var(--caramelo),var(--cafe));color:#fff;border-color:var(--cafe);text-decoration:none;
+  transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,45,12,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.pedir:active{transform:translateY(0) scale(.97)}
+/* --- Filtros de Panes --- */
+.filtros button{box-shadow:0 5px 12px rgba(90,45,12,.1),inset 0 1px 0 #fff}
+.filtros button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,45,12,.22)}
+.filtros button.on{background:linear-gradient(160deg,var(--caramelo),var(--cafe));border-color:var(--cafe);color:#fff;
+  box-shadow:0 12px 24px rgba(90,45,12,.35),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
+.filtros button:active{transform:scale(.97)}
+/* --- Pedidos: añadir, WhatsApp, rápidos, cantidad, eliminar, vaciar --- */
+.btn-add{position:relative;overflow:hidden;background:linear-gradient(160deg,#d99a58,var(--caramelo) 40%,var(--cafe));
+  box-shadow:0 14px 28px rgba(90,45,12,.32),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn-add::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn-add:hover{transform:translateY(-3px);box-shadow:0 20px 36px rgba(90,45,12,.42),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn-add:hover::after{left:135%}
+.btn-add:active{transform:translateY(1px) scale(.99)}
+.btn-wa{position:relative;overflow:hidden;background:linear-gradient(160deg,#35c96f,#22a55b 45%,#0f7a5c);
+  box-shadow:0 14px 30px rgba(34,165,91,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-wa::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn-wa:hover{transform:translateY(-3px);background:linear-gradient(160deg,#3fd67c,#25b765 45%,#128c6e);box-shadow:0 20px 38px rgba(34,165,91,.52),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-wa:hover::after{left:135%}
+.btn-wa:active{transform:translateY(1px) scale(.99)}
+.rapidos button{box-shadow:0 4px 10px rgba(90,45,12,.08),inset 0 1px 0 #fff}
+.rapidos button:hover{box-shadow:0 10px 20px rgba(90,45,12,.18);background:linear-gradient(170deg,#fffdf4,#fdf0cd)}
+.rapidos button:active{transform:scale(.96);background:var(--crema2)}
+.rapidos button small{display:inline-block;background:var(--crema2);border:1px solid #ecd9a0;padding:2px 11px;border-radius:999px}
+.qty button{background:linear-gradient(160deg,var(--caramelo),var(--cafe));box-shadow:0 4px 10px rgba(90,45,12,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.qty button:hover{transform:scale(1.14);box-shadow:0 7px 14px rgba(90,45,12,.4)}
+.qty button:active{transform:scale(.94)}
+.btn-x{background:linear-gradient(160deg,#ff7a6b,#e74c3c);box-shadow:0 4px 10px rgba(231,76,60,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-x:hover{transform:rotate(90deg) scale(1.12);box-shadow:0 7px 14px rgba(231,76,60,.5)}
+.btn-x:active{transform:scale(.92)}
+.btn-vaciar{transition:.25s;box-shadow:inset 0 1px 0 #fff}
+.btn-vaciar:hover{background:linear-gradient(160deg,#ff7a6b,#e74c3c);color:#fff;border-color:#e74c3c;transform:translateY(-2px);box-shadow:0 10px 20px rgba(231,76,60,.35)}
+.btn-vaciar:active{transform:scale(.98)}
+.modal-box button{background:linear-gradient(160deg,var(--caramelo),var(--cafe));box-shadow:0 10px 20px rgba(90,45,12,.3),inset 0 1px 0 rgba(255,255,255,.4);transition:.25s}
+.modal-box button:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(90,45,12,.4)}
+.modal-box button:active{transform:scale(.97)}
+/* Si el usuario prefiere menos movimiento, se respeta */
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn-add,.btn-wa,.filtros button,.rapidos button,.qty button,.btn-x,.nav-links a,.pedir{transition:none}
+  .btn::after,.btn-add::after,.btn-wa::after{display:none}
+}
+
 </style></head><body>
-<header class="nav"><div class="nav-in"><a href="index.html"><img class="nav-logo" src="logo.png" alt="Retoños"></a>
-<nav class="nav-links"><a href="index.html" class="">Inicio</a><a href="panes.html" class="">Panes</a><a href="galletas.html" class="">Galletas</a><a href="lacteos.html" class="">Lácteos</a><a href="ubicacion.html" class="activo">Ubicación</a><a href="pedidos.html" class="cta">🛒 Pedidos</a></nav></div></header><section class="encabezado"><div class="kicker">Visítanos</div><h2>Nuestra Ubicación</h2><p>Estamos en el corazón del Barrio Camilo Torres, en Popayán. ¡Te esperamos con el pan más fresco!</p></section>
-<main class="wrap"><div class="mapa-card">
+<header class="nav"><div class="nav-in"><a href="index.html"><img class="nav-logo" src="logo.png" alt="Retoños"></a><nav class="nav-links"><a href="index.html" class="">Inicio</a><a href="panes.html" class="">Panes</a><a href="galletas.html" class="">Galletas</a><a href="lacteos.html" class="">Lácteos</a><a href="ubicacion.html" class="activo">Ubicación</a><a href="pedidos.html" class="cta">🛒 Pedidos</a></nav></div></header><section class="page-hero"><img class="bg" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80" alt=""><div class="in"><img class="mini-logo" src="logo.png" alt="Retoños"><div class="kicker">Visítanos</div><h1>Nuestra <em>Ubicación</em></h1><p>Estamos en el corazón del Barrio Camilo Torres, en Popayán. Pasa por tu pan calientito o pide antes y solo recoge.</p><div class="chips"><span>📍 Cra 28 #4-16</span><span>🏙️ Popayán, Cauca</span><span>🛒 Pide y recoge</span></div></div></section><main class="wrap"><div class="mapa-card reveal">
 <div class="datos">
   <div class="dato"><b>📍 Dirección</b>Cra 28 #4-16<br>Barrio Camilo Torres</div>
   <div class="dato"><b>🏙️ Ciudad</b>Popayán, Cauca<br>Colombia</div>
-  <div class="dato"><b>🛒 Pedidos</b>Haz tu pedido en línea<br>y recógelo en tienda</div>
+  <div class="dato"><b>🛒 Pide y recoge</b>Arma tu pedido en línea<br>y recógelo en tienda</div>
 </div>
 <div class="mapa"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.096386567227!2d-76.6111000!3d2.4411000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e300303d0821211%3A0x328786724607fe22!2sBarrio%20Camilo%20Torres%2C%20Popay%C3%A1n!5e0!3m2!1ses!2sco!4v1712860000000!5m2!1ses!2sco" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Panadería Retoños"></iframe></div>
-<div style="text-align:center;margin-top:22px"><a class="btn btn-verde" href="pedidos.html" style="color:#fff">🛒 Haz tu pedido antes de venir</a></div>
-</div></main>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+  <a class="btn btn-verde" href="https://www.google.com/maps/search/?api=1&query=Cra+28+%234-16+Barrio+Camilo+Torres+Popay%C3%A1n" target="_blank" rel="noopener">🧭 Cómo llegar con Google Maps</a>
+  <a class="btn" style="border:2px solid var(--cafe);color:var(--cafe)" href="pedidos.html">🛒 Pedir antes de venir</a>
+</div></div></main>
+<section class="encabezado" style="padding-top:6px"><div class="kicker">Al llegar encontrarás</div><h2>Todo recién hecho, en un solo lugar</h2></section>
+<main class="grid" style="padding-top:26px">
+  <a class="card cat-card reveal" href="panes.html"><div class="emoji">🥖</div><h3>Panes del día</h3><p>Barras, bogotano, buñuelos y más, desde $300 COP.</p><span class="pedir">Ver panes →</span></a>
+  <a class="card cat-card reveal" href="galletas.html"><div class="emoji">🍪</div><h3>Galletas dulces</h3><p>De chocolate y de chispas de colores, a $600 COP.</p><span class="pedir">Ver galletas →</span></a>
+  <a class="card cat-card reveal" href="lacteos.html"><div class="emoji">🥛</div><h3>Lácteos frescos</h3><p>Leche Alquería y quesos para completar tu desayuno.</p><span class="pedir">Ver lácteos →</span></a>
+</main><section class="cta-final reveal"><div class="cta-in"><img src="logo.png" alt="Retoños"><h3>Te esperamos en Camilo Torres</h3><p>Si vienes de lejos, arma tu pedido antes y te lo tenemos listo al llegar.</p><a class="btn btn-verde" href="pedidos.html">🛒 Haz tu pedido ahora</a></div></section>
 <footer><div class="foot-in"><img class="foot-logo" src="logo.png" alt="Retoños">
 <p style="margin:0">Sabor artesanal en cada mordida — horneado fresco cada día en Popayán.</p>
 <nav><a href="index.html">Inicio</a><a href="panes.html">Panes</a><a href="galletas.html">Galletas</a><a href="lacteos.html">Lácteos</a><a href="ubicacion.html">Ubicación</a><a href="pedidos.html">Pedidos</a></nav>
 <small>© 2026 Panadería Retoños · Cra 28 #4-16, Barrio Camilo Torres, Popayán, Cauca</small></div></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ver');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
 </body></html>

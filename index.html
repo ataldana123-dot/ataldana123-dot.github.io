@@ -92,6 +92,171 @@ select:focus,input:focus{outline:none;border-color:var(--caramelo)}
 .dato{background:#fffaf0;border:1px solid #f0e2c4;border-radius:16px;padding:18px;text-align:center}
 .dato b{display:block;color:var(--cafe);font-size:1.05rem;margin-bottom:4px}
 @media(max-width:760px){.pedidos-grid{grid-template-columns:1fr}.nav-links a{padding:8px 10px;font-size:.88rem}.nav-logo{height:38px}.mapa{height:300px}}
+
+/* ===== RESPONSIVE v3 — se ADAPTA, no se encoge =====
+   Regla: cuando no cabe cómodo, cambia de columnas a 1 columna a ancho completo,
+   el menú se desliza en vez de apretarse y los textos nunca bajan de tamaño legible. */
+html,body{overflow-x:hidden;max-width:100%}
+img,iframe,video,svg{max-width:100%}
+.grid>*,.strip>*,.pasos>*,.datos>*,.rapidos>*,.pedidos-grid>*{min-width:0}
+.card,.panel,.mini,.paso,.dato{overflow-wrap:break-word}
+.btn{min-height:48px;justify-content:center;text-align:center;white-space:normal}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center;flex-shrink:0}
+select,input,button{font-size:1rem}
+/* Las rejillas usan el ancho real disponible: nunca fuerzan una columna más pequeña que su mínimo */
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.strip{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.pasos{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.datos{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.rapidos{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+
+/* Pantallas grandes: se aprovecha el espacio sin estirar de más */
+@media (min-width:1400px){
+  .nav-in,.grid,.strip,.pasos,.destacado,.cta-final,.foot-in{max-width:1280px}
+  .pedidos-grid{max-width:1200px}
+  .hero-logo{width:600px}
+}
+
+/* Tablet / pantallas medianas: pedidos y destacado pasan a 1 columna ANTES de apretarse */
+@media (max-width:900px){
+  .pedidos-grid{grid-template-columns:1fr}
+  .pedidos-grid aside,.pedidos-grid .panel{position:static !important;top:auto !important}
+  .dest-in{grid-template-columns:1fr}
+  .dest-in img{min-height:230px;max-height:320px}
+  .dest-txt{padding:30px}
+}
+
+/* Celular grande: menú en su propia fila, deslizable (las letras NO se encogen) */
+@media (max-width:768px){
+  .nav-in{flex-direction:column;gap:6px;padding:12px 14px}
+  .nav-logo{height:46px}
+  .nav-links{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .nav-links a{white-space:nowrap;padding:9px 15px}
+  .hero{padding:46px 16px 62px}
+  .hero-logo{width:min(440px,92vw)}
+  .page-hero{padding:50px 16px 66px}
+  .page-hero .mini-logo{width:min(200px,62vw)}
+  .encabezado{padding:40px 16px 4px}
+  .grid{padding:28px 16px 52px;gap:20px}
+  .strip,.pasos,.destacado,.cta-final{padding-left:16px;padding-right:16px}
+  .panel{padding:22px}
+  .mapa-card{margin:24px 12px 52px;padding:16px}
+  .mapa{height:340px}
+  .cta-in{padding:36px 18px}
+  .foot-logo{width:min(250px,70vw)}
+  footer nav{gap:12px}
+}
+
+/* Celular: TODO a 1 columna a ancho completo — nada queda apretado en 2 columnitas */
+@media (max-width:560px){
+  .grid,.strip,.pasos,.datos{grid-template-columns:1fr}
+  .hero h1{font-size:2.05rem;line-height:1.15}
+  .page-hero h1{font-size:2.35rem;line-height:1.12}
+  .encabezado h2{font-size:2rem}
+  .hero p.sub,.page-hero p{font-size:1.05rem}
+  .hero-btns{flex-direction:column;align-items:stretch}
+  .hero-btns .btn{width:100%}
+  .badges,.chips,.steps{justify-content:center}
+  .card .foto{height:205px}
+  .fila-precio{flex-wrap:wrap;gap:10px}
+  .item{flex-wrap:wrap;gap:8px}
+  .filtros{padding-left:12px;padding-right:12px}
+  .filtros button{flex:1 1 28%;padding:11px 8px}
+  .total-box .monto{font-size:2.1rem}
+  .mapa{height:280px}
+  .cta-in img{width:min(210px,64vw)}
+  .modal-box{padding:26px 20px}
+}
+
+/* Celulares muy pequeños: solo se ajustan los aires, NO el tamaño de letra */
+@media (max-width:380px){
+  .grid,.panel,.wrap{padding-left:12px;padding-right:12px}
+  .panel{padding:18px}
+  .btn{padding:14px 18px}
+  .nav-links a{padding:9px 12px}
+}
+
+
+/* ===== BOTONES v4 — sistema premium =====
+   Gradientes con luz interior, sombra en capas, brillo que cruza al pasar el mouse,
+   efecto de presión al tocar y anillo de foco visible para teclado. */
+a,button{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+.btn,.btn-add,.btn-wa,.filtros button,.rapidos button,.qty button,.btn-x,.modal-box button,.nav-links a,.pedir{
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .25s ease,color .2s ease,border-color .25s ease;
+}
+.btn:focus-visible,.btn-add:focus-visible,.btn-wa:focus-visible,.filtros button:focus-visible,.rapidos button:focus-visible,.qty button:focus-visible,.btn-x:focus-visible,.modal-box button:focus-visible,.nav-links a:focus-visible,.pedir:focus-visible,.btn-vaciar:focus-visible{
+  outline:3px solid var(--dorado);outline-offset:2px;
+}
+/* --- Botón principal (hero y CTAs) --- */
+.btn{position:relative;overflow:hidden;letter-spacing:.01em;
+  box-shadow:0 10px 24px rgba(23,16,10,.22),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12)}
+.btn::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn:hover::after{left:135%}
+.btn:active{transform:translateY(1px) scale(.98) !important;box-shadow:0 4px 12px rgba(23,16,10,.25),inset 0 2px 6px rgba(0,0,0,.18)}
+.btn-verde{background:linear-gradient(160deg,#35c96f 0%,#22a55b 45%,#147a3e 100%);color:#fff;
+  box-shadow:0 14px 30px rgba(34,165,91,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn-verde:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(34,165,91,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn-borde{background:rgba(255,246,220,.06);border-color:rgba(233,200,126,.75);color:var(--crema);backdrop-filter:blur(4px);
+  box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-borde:hover{background:linear-gradient(160deg,#f3d894,var(--dorado));color:var(--negro);border-color:var(--dorado);transform:translateY(-3px)}
+/* --- Botones del menú superior --- */
+.nav-links a{border:1px solid transparent}
+.nav-links a:hover{background:rgba(233,200,126,.14);border-color:rgba(233,200,126,.35);color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.nav-links a.activo{background:linear-gradient(160deg,#f3d894,var(--dorado) 60%,#d9b45f);color:var(--negro);font-weight:800;
+  box-shadow:0 8px 18px rgba(233,200,126,.35),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.12)}
+.nav-links a.cta{background:linear-gradient(160deg,#35c96f,#128c4b);color:#fff;border-color:rgba(255,255,255,.25);
+  box-shadow:0 8px 18px rgba(34,165,91,.4),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.15)}
+.nav-links a.cta:hover{background:linear-gradient(160deg,#3fd67c,#17a050);transform:translateY(-2px);box-shadow:0 12px 24px rgba(34,165,91,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+/* --- "Pedir →" de cada tarjeta: de link plano a botón píldora --- */
+.pedir{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(160deg,#fffdf4,var(--crema2));border:1.5px solid #e3cb8d;color:var(--cafe);
+  box-shadow:0 5px 12px rgba(90,45,12,.12),inset 0 1px 0 #fff}
+.pedir:hover{background:linear-gradient(160deg,var(--caramelo),var(--cafe));color:#fff;border-color:var(--cafe);text-decoration:none;
+  transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,45,12,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.pedir:active{transform:translateY(0) scale(.97)}
+/* --- Filtros de Panes --- */
+.filtros button{box-shadow:0 5px 12px rgba(90,45,12,.1),inset 0 1px 0 #fff}
+.filtros button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,45,12,.22)}
+.filtros button.on{background:linear-gradient(160deg,var(--caramelo),var(--cafe));border-color:var(--cafe);color:#fff;
+  box-shadow:0 12px 24px rgba(90,45,12,.35),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
+.filtros button:active{transform:scale(.97)}
+/* --- Pedidos: añadir, WhatsApp, rápidos, cantidad, eliminar, vaciar --- */
+.btn-add{position:relative;overflow:hidden;background:linear-gradient(160deg,#d99a58,var(--caramelo) 40%,var(--cafe));
+  box-shadow:0 14px 28px rgba(90,45,12,.32),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn-add::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn-add:hover{transform:translateY(-3px);box-shadow:0 20px 36px rgba(90,45,12,.42),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn-add:hover::after{left:135%}
+.btn-add:active{transform:translateY(1px) scale(.99)}
+.btn-wa{position:relative;overflow:hidden;background:linear-gradient(160deg,#35c96f,#22a55b 45%,#0f7a5c);
+  box-shadow:0 14px 30px rgba(34,165,91,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-wa::after{content:'';position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .65s ease}
+.btn-wa:hover{transform:translateY(-3px);background:linear-gradient(160deg,#3fd67c,#25b765 45%,#128c6e);box-shadow:0 20px 38px rgba(34,165,91,.52),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-wa:hover::after{left:135%}
+.btn-wa:active{transform:translateY(1px) scale(.99)}
+.rapidos button{box-shadow:0 4px 10px rgba(90,45,12,.08),inset 0 1px 0 #fff}
+.rapidos button:hover{box-shadow:0 10px 20px rgba(90,45,12,.18);background:linear-gradient(170deg,#fffdf4,#fdf0cd)}
+.rapidos button:active{transform:scale(.96);background:var(--crema2)}
+.rapidos button small{display:inline-block;background:var(--crema2);border:1px solid #ecd9a0;padding:2px 11px;border-radius:999px}
+.qty button{background:linear-gradient(160deg,var(--caramelo),var(--cafe));box-shadow:0 4px 10px rgba(90,45,12,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.qty button:hover{transform:scale(1.14);box-shadow:0 7px 14px rgba(90,45,12,.4)}
+.qty button:active{transform:scale(.94)}
+.btn-x{background:linear-gradient(160deg,#ff7a6b,#e74c3c);box-shadow:0 4px 10px rgba(231,76,60,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-x:hover{transform:rotate(90deg) scale(1.12);box-shadow:0 7px 14px rgba(231,76,60,.5)}
+.btn-x:active{transform:scale(.92)}
+.btn-vaciar{transition:.25s;box-shadow:inset 0 1px 0 #fff}
+.btn-vaciar:hover{background:linear-gradient(160deg,#ff7a6b,#e74c3c);color:#fff;border-color:#e74c3c;transform:translateY(-2px);box-shadow:0 10px 20px rgba(231,76,60,.35)}
+.btn-vaciar:active{transform:scale(.98)}
+.modal-box button{background:linear-gradient(160deg,var(--caramelo),var(--cafe));box-shadow:0 10px 20px rgba(90,45,12,.3),inset 0 1px 0 rgba(255,255,255,.4);transition:.25s}
+.modal-box button:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(90,45,12,.4)}
+.modal-box button:active{transform:scale(.97)}
+/* Si el usuario prefiere menos movimiento, se respeta */
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn-add,.btn-wa,.filtros button,.rapidos button,.qty button,.btn-x,.nav-links a,.pedir{transition:none}
+  .btn::after,.btn-add::after,.btn-wa::after{display:none}
+}
+
 </style></head><body>
 <header class="nav"><div class="nav-in"><a href="index.html"><img class="nav-logo" src="logo.png" alt="Retoños"></a>
 <nav class="nav-links"><a href="index.html" class="activo">Inicio</a><a href="panes.html" class="">Panes</a><a href="galletas.html" class="">Galletas</a><a href="lacteos.html" class="">Lácteos</a><a href="ubicacion.html" class="">Ubicación</a><a href="pedidos.html" class="cta">🛒 Pedidos</a></nav></div></header>
